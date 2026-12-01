@@ -29,11 +29,14 @@ npx skills add QingZhou-YangHY/natural-writing-zh --skill natural-writing-zh
 pi install git:github.com/QingZhou-YangHY/natural-writing-zh@v0.1.0
 ```
 
-本地调试，把技能目录链进发现路径：
+装到本机的 pi 和 codex，克隆之后跑一次脚本：
 
 ```bash
-ln -s "$PWD/skills/natural-writing-zh" ~/.agents/skills/natural-writing-zh
+git clone https://github.com/QingZhou-YangHY/natural-writing-zh
+cd natural-writing-zh && ./install.sh
 ```
+
+脚本把技能软链进两个位置：pi 读 `~/.agents/skills`，codex 读 `~/.codex/skills`（Pi 1.7.0、Codex CLI 0.164 及以上都验证过）。两处放的是软链，之后 `git pull` 就完成升级。不支持软链的环境用 `./install.sh --copy`，卸载用 `./install.sh --uninstall`。
 
 `/reload` 之后生效，`/skill:natural-writing-zh <文本>` 强制加载。其他 Agent Skills 实现把 `skills/natural-writing-zh/` 整个目录拷进去即可，脚本只用 Python 3 标准库。
 
